@@ -1,0 +1,47 @@
+{
+  "name": "patch-radar",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Patch Radar — live map of every ReVanced & Morphe patch across community bundles.",
+  "license": "MIT",
+  "author": "Shakir Choudhary",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shakirchoudhary/patch-radar.git"
+  },
+  "homepage": "https://github.com/shakirchoudhary/patch-radar#readme",
+  "bugs": {
+    "url": "https://github.com/shakirchoudhary/patch-radar/issues"
+  },
+  "keywords": [
+    "revanced",
+    "morphe",
+    "android",
+    "patches",
+    "patch-bundles",
+    "nextjs",
+    "patch-radar"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "GITHUB_PAGES=true next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "lucide-react": "^1.22.0",
+    "next": "^14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.39",
+    "tailwindcss": "3.4.6",
+    "typescript": "5.5.3"
+  }
+}
