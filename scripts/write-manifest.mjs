@@ -1,9 +1,6 @@
 import fs from "fs";
 
-const base =
-  process.env.GITHUB_PAGES === "true"
-    ? `/${(process.env.GITHUB_REPOSITORY || "").split("/")[1] || "Patch-Radar"}`
-    : process.env.NEXT_PUBLIC_BASE_PATH || "";
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const manifest = {
   name: "Patch Radar",

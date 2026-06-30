@@ -45,7 +45,6 @@ Open [http://localhost:3000](http://localhost:3000). The first load fetches ~120
 |:---|:---|
 | `npm run dev` | Start the Next.js dev server |
 | `npm run build` | Type-check + static export → `./out` |
-| `npm run build:pages` | Build with GitHub Pages `basePath` / `assetPrefix` |
 | `npm run lint` | Run ESLint |
 
 ---
@@ -68,8 +67,8 @@ Patch-Radar/
 │   ├── fetcher.ts          # Live loader + normalization pipeline
 │   ├── data.ts             # Aliases, colors, GitHub URL builders
 │   └── types.ts            # Shared TypeScript types
-├── public/                 # favicon.svg, .nojekyll
-└── .github/workflows/      # GitHub Pages CI
+├── public/                 # favicon.svg, manifest, service worker
+└── scripts/                # build helpers (manifest)
 ```
 
 ---

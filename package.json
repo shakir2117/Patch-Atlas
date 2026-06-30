@@ -26,7 +26,6 @@
     "dev": "node scripts/write-manifest.mjs && next dev",
     "prebuild": "node scripts/write-manifest.mjs",
     "build": "next build",
-    "build:pages": "GITHUB_PAGES=true node scripts/write-manifest.mjs && next build",
     "start": "next start",
     "lint": "next lint"
   },
