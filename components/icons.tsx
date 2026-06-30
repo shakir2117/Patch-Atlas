@@ -16,6 +16,7 @@ export {
   Info,
   Link2,
   Loader2,
+  Plus,
   Radar,
   RefreshCw,
   ScanSearch,

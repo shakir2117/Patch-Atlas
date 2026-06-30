@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { AppInfo, BundleInfo, Entry, UNIVERSAL } from "@/lib/types";
-import { appColor, initials, inkOn } from "@/lib/data";
-import { ArrowLeftRight, ChevronDown, Copy, ExternalLink, GitBranch, Github, Link2, Settings, TYPE_COLOR } from "./icons";
+import { appColor, initials, inkOn, morpheAddSourceUrl } from "@/lib/data";
+import { ArrowLeftRight, ChevronDown, Copy, ExternalLink, GitBranch, Github, Link2, Plus, Settings, TYPE_COLOR } from "./icons";
 
 export interface Actions {
   toggle: (mode: "apps" | "patchers", key: string) => void;
@@ -67,6 +67,24 @@ function OrigRepoBtn({ bundle, actions, small }: { bundle: string; actions: Acti
     >
       <ExternalLink size={small ? 11 : 12} />
       <span className="max-[760px]:hidden">Repo</span>
+    </a>
+  );
+}
+
+function MorpheAddBtn({ bundle, actions, small }: { bundle: string; actions: Actions; small?: boolean }) {
+  const b = actions.bundleOf(bundle);
+  if (b?.type !== "Morphe") return null;
+  const href = morpheAddSourceUrl(b.patchesRepo, b.name);
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      onClick={(e) => e.stopPropagation()}
+      title="Add to Morphe"
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#b388ff33] bg-[#b388ff0a] text-[11px] text-[#c9a0ff] transition-colors hover:border-[#b388ff66] hover:bg-[#b388ff14] hover:text-[#d4b3ff] ${small ? "px-2 py-[3px]" : "px-[9px] py-1"}`}
+    >
+      <Plus size={small ? 11 : 12} />
+      <span className="max-[760px]:hidden">Add to Morphe</span>
     </a>
   );
 }
@@ -234,6 +252,7 @@ export const AppCard = React.memo(function AppCard({ appKey, entries, actions, o
                   onToggle={() => toggleSection(bn)}
                   right={
                     <>
+                      <MorpheAddBtn bundle={bn} actions={actions} small />
                       <OrigRepoBtn bundle={bn} actions={actions} small />
                       <SourceBtn bundle={bn} actions={actions} small />
                     </>
@@ -294,6 +313,7 @@ export const PatcherCard = React.memo(function PatcherCard({ bundleName, entries
             <b className="font-mono text-[12.5px] font-semibold text-ink">{apps}</b> {apps === 1 ? "app" : "apps"}
           </span>
         </div>
+        <MorpheAddBtn bundle={bundleName} actions={actions} />
         <OrigRepoBtn bundle={bundleName} actions={actions} />
         <SourceBtn bundle={bundleName} actions={actions} />
         <ChevronDown className={`shrink-0 text-faint transition-transform ${open ? "rotate-180" : ""}`} size={20} />
@@ -338,6 +358,7 @@ export function FlatRow({ e, actions }: { e: Entry; actions: Actions }) {
           <TypeBadge type={e.btype} />
           <span className="text-faint">{e.bundle}</span>
         </span>
+        <MorpheAddBtn bundle={e.bundle} actions={actions} small />
         <OrigRepoBtn bundle={e.bundle} actions={actions} small />
         <SourceBtn bundle={e.bundle} actions={actions} small />
       </div>

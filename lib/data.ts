@@ -97,6 +97,19 @@ export function repoLabel(url: string): string {
   return url;
 }
 
+export function morpheAddSourceUrl(repoUrl: string | null | undefined, name?: string): string | null {
+  if (!repoUrl?.startsWith("https://github.com/")) return null;
+  try {
+    const path = new URL(repoUrl).pathname.replace(/^\//, "").replace(/\/$/, "");
+    if (!path) return null;
+    const params = new URLSearchParams({ github: path });
+    if (name) params.set("name", name);
+    return `https://morphe.software/add-source?${params}`;
+  } catch {
+    return null;
+  }
+}
+
 export function buildRegistries(
   entries: Entry[],
   appHints: Map<string, { label?: string; color?: string | null }>,
