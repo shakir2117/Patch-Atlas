@@ -29,8 +29,8 @@ For what Patch Radar is and how to use the live site, see the [README](README.md
 ## Local development
 
 ```bash
-git clone https://github.com/shakirchoudhary/patch-radar.git
-cd patch-radar
+git clone https://github.com/shakir2117/Patch-Radar.git
+cd Patch-Radar
 npm install
 npm run dev
 ```
@@ -53,7 +53,7 @@ Open [http://localhost:3000](http://localhost:3000). The first load fetches ~120
 ## Project structure
 
 ```
-patch-radar/
+Patch-Radar/
 ├── app/                    # Next.js App Router
 │   ├── layout.tsx          # Metadata, fonts, favicon
 │   ├── page.tsx            # Entry → Explorer

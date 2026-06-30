@@ -22,7 +22,7 @@
   ·
   <a href="https://github.com/Jman-Github/ReVanced-Patch-Bundles">Data source</a>
   ·
-  <a href="https://github.com/shakirchoudhary/patch-radar/issues">Report issue</a>
+  <a href="https://github.com/shakir2117/Patch-Radar/issues">Report issue</a>
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ Want to fix a bug, improve the UI, or run Patch Radar locally? See **[CONTRIBUTI
 
 ## License
 
-[MIT](LICENSE) © [Shakir Choudhary](https://github.com/shakirchoudhary)
+[MIT](LICENSE) © [Shakir Choudhary](https://github.com/shakir2117)
 
 ---
 
