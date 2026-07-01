@@ -1,8 +1,8 @@
-# Contributing to Patch Radar
+# Contributing to Patch Atlas
 
-Thanks for your interest in helping improve Patch Radar. This guide covers how to run the project locally, build it, deploy your own fork, and submit changes.
+Thanks for your interest in helping improve Patch Atlas. This guide covers how to run the project locally, build it, deploy your own fork, and submit changes.
 
-For what Patch Radar is and how to use the live site, see the [README](README.md).
+For what Patch Atlas is and how to use the live site, see the [README](README.md).
 
 ---
 
@@ -29,8 +29,8 @@ For what Patch Radar is and how to use the live site, see the [README](README.md
 ## Local development
 
 ```bash
-git clone https://github.com/shakir2117/Patch-Radar.git
-cd Patch-Radar
+git clone https://github.com/shakir2117/Patch-Atlas.git
+cd Patch-Atlas
 npm install
 npm run dev
 ```
@@ -52,7 +52,7 @@ Open [http://localhost:3000](http://localhost:3000). The first load fetches ~120
 ## Project structure
 
 ```
-Patch-Radar/
+Patch-Atlas/
 ├── app/                    # Next.js App Router
 │   ├── layout.tsx          # Metadata, fonts, favicon
 │   ├── page.tsx            # Entry → Explorer
@@ -70,6 +70,27 @@ Patch-Radar/
 ├── public/                 # favicon.svg, manifest, service worker
 └── scripts/                # build helpers (manifest)
 ```
+
+---
+
+## Deploy (Vercel)
+
+The live site runs on **[Vercel](https://patch-atlas.vercel.app)**. Static export — no server runtime.
+
+1. Import the GitHub repo at [vercel.com/new](https://vercel.com/new)
+2. Framework preset: **Next.js** (auto-detected)
+3. Build command: `npm run build` · Output: handled by Next.js (`out/`)
+4. **Environment variables** (optional):
+   - `NEXT_PUBLIC_SITE_URL` — set only when using a **custom domain** (e.g. `https://patchradar.dev`). Production builds otherwise use Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` automatically.
+5. Deploy — every push to `main` redeploys production; PRs get preview URLs.
+
+`vercel.json` sets cache headers for the service worker and manifest, plus basic security headers.
+
+**Vercel dashboard (recommended):**
+
+- **Analytics** → enable Web Analytics (works with `@vercel/analytics` in the app)
+- **Speed Insights** → enable for Core Web Vitals (`@vercel/speed-insights`)
+- **Domains** → add a custom domain; set `NEXT_PUBLIC_SITE_URL` to that URL for Production
 
 ---
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/favicon.svg" width="72" height="72" alt="Patch Radar" />
+  <img src="public/favicon.svg" width="72" height="72" alt="Patch Atlas" />
 </p>
 
-<h1 align="center">Patch Radar</h1>
+<h1 align="center">Patch Atlas</h1>
 
 <p align="center">
   <strong>Live map of every ReVanced &amp; Morphe patch across community bundles.</strong>
@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://patch-radar.vercel.app"><img src="https://img.shields.io/badge/demo-live-54d3ff?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo" /></a>
+  <a href="https://patch-atlas.vercel.app"><img src="https://img.shields.io/badge/demo-live-54d3ff?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10dd83?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <a href="https://patch-radar.vercel.app">Website</a>
+  <a href="https://patch-atlas.vercel.app">Website</a>
   ·
   <a href="https://github.com/Jman-Github/ReVanced-Patch-Bundles">Data source</a>
   ·
-  <a href="https://github.com/shakir2117/Patch-Radar/issues">Report issue</a>
+  <a href="https://github.com/shakir2117/Patch-Atlas/issues">Report issue</a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 ## Table of contents
 
-- [Why Patch Radar](#why-patch-radar)
+- [Why Patch Atlas](#why-patch-atlas)
 - [At a glance](#at-a-glance)
 - [Features](#features)
 - [How it works](#how-it-works)
@@ -46,11 +46,11 @@
 
 ---
 
-## Why Patch Radar
+## Why Patch Atlas
 
 Community patch bundles live in [ReVanced-Patch-Bundles](https://github.com/Jman-Github/ReVanced-Patch-Bundles) — hundreds of JSON files across dozens of patchers. Finding *which patch exists for which app, from whom, on which channel* is painful.
 
-**Patch Radar** is a read-only explorer that:
+**Patch Atlas** is a read-only explorer that:
 
 - Loads **live data** from GitHub on every visit (no stale snapshot)
 - Keys apps by real Android **`packageName`** (never splits YouTube vs `com.google.android.youtube`)
@@ -59,7 +59,7 @@ Community patch bundles live in [ReVanced-Patch-Bundles](https://github.com/Jman
 
 It fixes the data bugs in the upstream [patch-explorer](https://gitlab.com/Paresh-Maheshwari/patch-explorer) and adds an app-first UI, GitHub source menus, and export.
 
-Use the **[live site](https://patch-radar.vercel.app)** — no install required.
+Use the **[live site](https://patch-atlas.vercel.app)** — no install required.
 
 ---
 
@@ -80,7 +80,7 @@ Use the **[live site](https://patch-radar.vercel.app)** — no install required.
 
 | | Feature | Description |
 |:---:|:---|:---|
-| 📡 | **Live radar scan** | Fetches `bundle-sources.json` + every bundle's patch JSON from GitHub with a progress indicator |
+| 📡 | **Live bundle scan** | Fetches `bundle-sources.json` + every bundle's patch JSON from GitHub with a progress indicator |
 | 📱 | **By app** | Expand any app → patches grouped by patcher, with version targets & options |
 | 🧩 | **By patcher** | Browse each bundle's full patch list across all compatible apps |
 | 📋 | **All patches** | Flat, sortable, paginated list for power users |
@@ -91,7 +91,7 @@ Use the **[live site](https://patch-radar.vercel.app)** — no install required.
 
 ### Data integrity (vs upstream tools)
 
-| Upstream bug | Patch Radar fix |
+| Upstream bug | Patch Atlas fix |
 |:---|:---|
 | `compatiblePackages` parsed as an object | Parsed as the real **array** schema |
 | Universal patches (`null` packages) dropped | **165** universal patches surfaced as a first-class app |
@@ -133,13 +133,13 @@ All patch metadata comes from the community aggregator:
 
 **[Jman-Github/ReVanced-Patch-Bundles](https://github.com/Jman-Github/ReVanced-Patch-Bundles)** · branch `bundles` · folder `patch-bundles/`
 
-Patch Radar is a **read-only index**. Patches belong to their respective authors.
+Patch Atlas is a **read-only index**. Patches belong to their respective authors.
 
 ---
 
 ## Contributing
 
-Want to fix a bug, improve the UI, or run Patch Radar locally? See **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, build, deploy, and pull request guidelines.
+Want to fix a bug, improve the UI, or run Patch Atlas locally? See **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, build, deploy, and pull request guidelines.
 
 ---
 

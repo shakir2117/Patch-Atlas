@@ -1,17 +1,17 @@
 {
-  "name": "patch-radar",
+  "name": "patch-atlas",
   "version": "1.0.0",
   "private": false,
-  "description": "Patch Radar — live map of every ReVanced & Morphe patch across community bundles.",
+  "description": "Patch Atlas — live map of every ReVanced & Morphe patch across community bundles.",
   "license": "MIT",
   "author": "Shakir Choudhary",
   "repository": {
     "type": "git",
-    "url": "https://github.com/shakir2117/Patch-Radar.git"
+    "url": "https://github.com/shakir2117/Patch-Atlas.git"
   },
-  "homepage": "https://github.com/shakir2117/Patch-Radar#readme",
+  "homepage": "https://patch-atlas.vercel.app",
   "bugs": {
-    "url": "https://github.com/shakir2117/Patch-Radar/issues"
+    "url": "https://github.com/shakir2117/Patch-Atlas/issues"
   },
   "keywords": [
     "revanced",
@@ -20,8 +20,11 @@
     "patches",
     "patch-bundles",
     "nextjs",
-    "patch-radar"
+    "patch-atlas"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "node scripts/write-manifest.mjs && next dev",
     "prebuild": "node scripts/write-manifest.mjs",
@@ -30,6 +33,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
     "lucide-react": "^1.22.0",
     "next": "^14.2.35",
     "react": "18.3.1",

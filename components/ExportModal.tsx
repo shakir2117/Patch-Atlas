@@ -11,7 +11,7 @@ function groupByApp(entries: Entry[]) {
 
 function toMarkdown(entries: Entry[], apps: Map<string, AppInfo>, query: string) {
   const groups = groupByApp(entries);
-  let out = `# Patch Radar export\n\n${entries.length} patch entries · ${groups.length} apps\n`;
+  let out = `# Patch Atlas export\n\n${entries.length} patch entries · ${groups.length} apps\n`;
   if (query) out += `\nSearch: "${query}"\n`;
   for (const [key, list] of groups) {
     const a = apps.get(key);

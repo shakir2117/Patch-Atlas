@@ -129,7 +129,7 @@ function VersionMeta({ e, sharedCount }: { e: Entry; sharedCount?: number }) {
 }
 function PatchRow({ e, sharedCount }: { e: Entry; sharedCount?: number }) {
   return (
-    <div className="radar-row border-t border-line px-4 py-3">
+    <div className="atlas-row border-t border-line px-4 py-3">
       <div className="flex items-start gap-2.5">
         <div className="flex-1 text-[13.5px] font-semibold leading-snug text-ink">{e.name}</div>
       </div>
@@ -202,7 +202,7 @@ export const AppCard = React.memo(function AppCard({ appKey, entries, actions, o
   const order = [...byBundle.keys()].sort((x, y) => byBundle.get(y)!.length - byBundle.get(x)!.length || x.localeCompare(y));
 
   return (
-    <div className={`radar-card overflow-hidden rounded-xl2 border bg-panel ${open ? "radar-card--open border-line3" : "border-line"}`}>
+    <div className={`atlas-card overflow-hidden rounded-xl2 border bg-panel ${open ? "atlas-card--open border-line3" : "border-line"}`}>
       <div className="accent-bar relative z-[1] flex cursor-pointer items-center gap-3.5 px-4 py-[13px]" style={{ ["--mk" as any]: c }} onClick={() => actions.toggle("apps", appKey)}>
         <Mark label={a.label} color={a.color} k={a.key} size="lg" />
         <div className="min-w-0 flex-1">
@@ -293,7 +293,7 @@ export const PatcherCard = React.memo(function PatcherCard({ bundleName, entries
   const order = [...byApp.keys()].sort((x, y) => byApp.get(y)!.length - byApp.get(x)!.length || (actions.appOf(x)?.label ?? x).localeCompare(actions.appOf(y)?.label ?? y));
 
   return (
-    <div className={`radar-card overflow-hidden rounded-xl2 border bg-panel ${open ? "radar-card--open border-line3" : "border-line"}`}>
+    <div className={`atlas-card overflow-hidden rounded-xl2 border bg-panel ${open ? "atlas-card--open border-line3" : "border-line"}`}>
       <div className="accent-bar relative z-[1] flex cursor-pointer items-center gap-3.5 px-4 py-[13px]" style={{ ["--mk" as any]: tc }} onClick={() => actions.toggle("patchers", bundleName)}>
         <Mark label={bundleName} color={tc} k={"bundle:" + bundleName} size="lg" />
         <div className="min-w-0 flex-1">
@@ -346,7 +346,7 @@ export function FlatRow({ e, actions }: { e: Entry; actions: Actions }) {
   const a = actions.appOf(e.appKey) ?? { key: e.appKey, label: e.appKey, color: null, isPkg: false };
   const c = appColor(a.key, a.color);
   return (
-    <div className="radar-row border-t border-line px-4 py-3">
+    <div className="atlas-row border-t border-line px-4 py-3">
       <div className="flex items-start gap-2.5">
         <div className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md font-disp text-[9px] font-bold" style={{ background: c, color: inkOn(c) }}>
           {initials(a.label)}

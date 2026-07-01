@@ -53,7 +53,7 @@ export const REPO_BLOB = `${REPO_HOME}/blob/${BRANCH}/patch-bundles`;
 export const REPO_RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/patch-bundles`;
 export const REPO_TREE = `${REPO_HOME}/tree/${BRANCH}/patch-bundles`;
 export const CATALOG_RAW = `${REPO_RAW}/PATCH-LIST-CATALOG.md`;
-export const APP_REPO_HOME = "https://github.com/shakir2117/Patch-Radar";
+export const APP_REPO_HOME = "https://github.com/shakir2117/Patch-Atlas";
 
 export interface SourceFile {
   label: string;
