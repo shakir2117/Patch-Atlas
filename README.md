@@ -63,7 +63,7 @@ Use the **[live site](https://patch-atlas.vercel.app)** — no install required.
 
 ---
 
-## At a glance
+<!-- ## At a glance
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ Use the **[live site](https://patch-atlas.vercel.app)** — no install required.
 | **Data refresh** | Live fetch on every page load |
 | **Bundle source** | [`Jman-Github/ReVanced-Patch-Bundles`](https://github.com/Jman-Github/ReVanced-Patch-Bundles) · `bundles` branch |
 
----
+--- -->
 
 ## Features
 
