@@ -65,7 +65,7 @@
     transition: width 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
   }
 
-  .radar-card {
+  .atlas-card {
     position: relative;
     isolation: isolate;
     transition:
@@ -74,7 +74,7 @@
       transform 0.22s ease,
       background-color 0.22s ease;
   }
-  .radar-card::before {
+  .atlas-card::before {
     content: "";
     position: absolute;
     top: 0;
@@ -87,7 +87,7 @@
     pointer-events: none;
     z-index: 2;
   }
-  .radar-card::after {
+  .atlas-card::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -106,7 +106,7 @@
     transition: opacity 0.28s ease;
     z-index: 0;
   }
-  .radar-card:hover {
+  .atlas-card:hover {
     transform: translateY(-2px);
     border-color: rgba(84, 211, 255, 0.32) !important;
     box-shadow:
@@ -114,18 +114,18 @@
       0 14px 32px -14px rgba(0, 0, 0, 0.65),
       0 0 28px -6px rgba(84, 211, 255, 0.18);
   }
-  .radar-card:hover::before {
+  .atlas-card:hover::before {
     opacity: 1;
   }
-  .radar-card:hover::after {
+  .atlas-card:hover::after {
     opacity: 1;
   }
-  .radar-card:hover .accent-bar::before {
+  .atlas-card:hover .accent-bar::before {
     width: 4px;
     opacity: 1;
     box-shadow: 0 0 16px color-mix(in srgb, var(--mk, #54d3ff) 70%, transparent);
   }
-  .radar-card--open:hover {
+  .atlas-card--open:hover {
     transform: translateY(-1px);
     box-shadow:
       0 0 0 1px rgba(84, 211, 255, 0.14),
@@ -133,11 +133,11 @@
       0 0 22px -8px rgba(84, 211, 255, 0.12);
   }
 
-  .radar-row {
+  .atlas-row {
     position: relative;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .radar-row::before {
+  .atlas-row::before {
     content: "";
     position: absolute;
     left: 0;
@@ -147,11 +147,11 @@
     background: transparent;
     transition: background 0.2s ease, box-shadow 0.2s ease;
   }
-  .radar-row:hover {
+  .atlas-row:hover {
     background: linear-gradient(90deg, rgba(84, 211, 255, 0.05) 0%, rgba(16, 21, 31, 0.95) 28%, #10151f 100%);
     box-shadow: inset 0 1px 0 rgba(84, 211, 255, 0.07);
   }
-  .radar-row:hover::before {
+  .atlas-row:hover::before {
     background: #54d3ff;
     box-shadow: 0 0 10px rgba(84, 211, 255, 0.45);
   }

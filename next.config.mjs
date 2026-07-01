@@ -1,5 +1,7 @@
-/** @type {import('next').NextConfig} */
+import { resolveSiteUrl } from "./scripts/site-url.mjs";
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const siteUrl = resolveSiteUrl();
 
 const nextConfig = {
   output: "export",
@@ -8,6 +10,7 @@ const nextConfig = {
   images: { unoptimized: true },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_SITE_URL: siteUrl,
   },
   ...(basePath ? { basePath, assetPrefix: basePath } : {}),
 };

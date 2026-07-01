@@ -1,4 +1,4 @@
-const CACHE = "patch-radar-shell-v1";
+const CACHE = "patch-atlas-shell-v1";
 
 self.addEventListener("install", (event) => {
   const base = new URL(self.registration.scope).pathname;

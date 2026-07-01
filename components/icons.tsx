@@ -1,5 +1,5 @@
 import React from "react";
-import { Radar, type LucideIcon, type LucideProps } from "lucide-react";
+import { Map, type LucideIcon, type LucideProps } from "lucide-react";
 
 export {
   AlertCircle,
@@ -17,7 +17,7 @@ export {
   Link2,
   Loader2,
   Plus,
-  Radar,
+  Map,
   RefreshCw,
   ScanSearch,
   Search,
@@ -114,7 +114,7 @@ export function Logo({ size = 34, className = "" }: { size?: number; className?:
       className={`flex shrink-0 items-center justify-center rounded-[10px] border border-[#2a3650] bg-[#11161f] ${className}`}
       style={{ width: size, height: size }}
     >
-      <Radar size={Math.round(size * 0.52)} className="text-accent" strokeWidth={1.6} />
+      <Map size={Math.round(size * 0.52)} className="text-accent" strokeWidth={1.6} />
     </div>
   );
 }

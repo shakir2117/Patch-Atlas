@@ -283,7 +283,7 @@ export default function Explorer() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
         <AlertCircle size={40} className="mb-4 text-faint" strokeWidth={1.5} />
-        <h1 className="mb-2 font-disp text-lg font-semibold text-ink">Radar offline</h1>
+        <h1 className="mb-2 font-disp text-lg font-semibold text-ink">Atlas offline</h1>
         <p className="mb-5 max-w-md text-[13px] text-muted">{error}</p>
         <button onClick={() => { setLoading(true); setError(null); loadData(); }} className="inline-flex items-center gap-2 rounded-lg border border-accentdim px-4 py-2 text-[13px] text-accent hover:bg-accentink">
           <RefreshCw size={14} />
@@ -303,7 +303,7 @@ export default function Explorer() {
           <div className="flex shrink-0 items-center gap-[11px] max-[760px]:order-1">
             <Logo size={34} />
             <div className="flex flex-col leading-[1.05]">
-              <b className="font-disp text-[15.5px] font-bold tracking-tight">Patch Radar</b>
+              <b className="font-disp text-[15.5px] font-bold tracking-tight">Patch Atlas</b>
               <span className="text-[10.5px] font-medium uppercase tracking-wide text-faint">ReVanced · Morphe · Live</span>
             </div>
           </div>
@@ -498,7 +498,7 @@ export default function Explorer() {
             <span className="text-accent">
               <Info size={16} />
             </span>
-            <b className="flex-1 font-disp text-sm font-semibold">About Patch Radar</b>
+            <b className="flex-1 font-disp text-sm font-semibold">About Patch Atlas</b>
             <ChevronDown className={`h-[18px] w-[18px] ${infoOpen ? "rotate-180" : ""}`} />
           </div>
           {infoOpen && (
@@ -569,7 +569,7 @@ export default function Explorer() {
 
         <div className="border-t border-line py-5 pb-10 text-center text-[11.5px] text-faintest">
           <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span>Live patch radar · data belongs to patch authors</span>
+            <span>Live patch atlas · data belongs to patch authors</span>
             <span className="hidden sm:inline">·</span>
             <GitHubLink href={REPO_HOME} className="text-faint" icon={FolderGit2} iconSize={12}>
               bundles
