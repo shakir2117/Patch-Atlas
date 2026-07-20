@@ -11,7 +11,6 @@ const manifest = {
   start_url: base ? `${base}/` : "./",
   scope: base ? `${base}/` : "./",
   display: "standalone",
-  orientation: "any",
   background_color: "#0b0e15",
   theme_color: "#0b0e15",
   categories: ["utilities", "productivity"],

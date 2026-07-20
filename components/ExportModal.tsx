@@ -55,14 +55,17 @@ export default function ExportModal({ entries, apps, query, onClose, onCopy }: {
     return () => document.removeEventListener("keydown", key);
   }, [onClose]);
 
-  const tab = (active: boolean) => `px-4 py-2 rounded-lg text-[12.5px] font-medium border ${active ? "bg-accent text-accentink border-accent" : "text-muted border-line2 hover:text-ink hover:border-line3"}`;
+  const tab = (active: boolean) =>
+    `flex-1 px-3 py-2 rounded-md text-[12.5px] font-medium border touch-manipulation ${
+      active ? "bg-accent text-accentink border-accent" : "text-muted border-line2 hover:text-ink hover:border-line3"
+    }`;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(5,7,11,.7)] p-5 backdrop-blur-sm" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="flex max-h-[82vh] w-[min(680px,100%)] flex-col rounded-xl2 border border-line2 bg-panel shadow-[0_30px_80px_-20px_#000]">
-        <div className="flex items-center gap-2 border-b border-line px-[18px] py-[15px]">
-          <b className="flex-1 font-disp text-sm font-semibold">Export current view ({entries.length} patches)</b>
-          <button onClick={onClose} className="flex h-7 w-7 items-center justify-center rounded-md text-faint hover:bg-panel2 hover:text-ink">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-[rgba(5,7,11,.7)] p-0 backdrop-blur-sm max-[760px]:items-end min-[761px]:items-center min-[761px]:p-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="flex max-h-[90vh] w-full flex-col rounded-t-xl border border-line2 bg-panel shadow-[0_30px_80px_-20px_#000] max-[760px]:border-b-0 min-[761px]:max-h-[82vh] min-[761px]:w-[min(680px,100%)] min-[761px]:rounded-xl2">
+        <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
+          <b className="min-w-0 flex-1 font-disp text-[13px] font-semibold leading-snug">Export current view ({entries.length} patches)</b>
+          <button onClick={onClose} aria-label="Close export" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-faint touch-manipulation hover:bg-panel2 hover:text-ink">
             <X size={15} />
           </button>
         </div>
@@ -70,16 +73,18 @@ export default function ExportModal({ entries, apps, query, onClose, onCopy }: {
           readOnly
           spellCheck={false}
           value={text}
-          className="m-[18px] min-h-[280px] flex-1 resize-none rounded-lg border border-line2 bg-bg p-3 font-mono text-[11.5px] leading-relaxed text-muted"
+          className="m-3 min-h-[200px] flex-1 resize-none rounded-md border border-line2 bg-bg p-2.5 font-mono text-[11px] leading-relaxed text-muted max-[760px]:min-h-[38vh] min-[761px]:min-h-[260px]"
         />
-        <div className="flex flex-wrap justify-end gap-[9px] px-[18px] pb-4">
-          <button className={tab(fmt === "json")} onClick={() => setFmt("json")}>
-            As JSON
-          </button>
-          <button className={tab(fmt === "md")} onClick={() => setFmt("md")}>
-            As Markdown
-          </button>
-          <button className="rounded-lg border border-accent bg-accent px-4 py-2 text-[12.5px] font-semibold text-accentink" onClick={() => onCopy(text)}>
+        <div className="flex flex-col gap-1.5 px-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[761px]:flex-row min-[761px]:flex-wrap min-[761px]:justify-end min-[761px]:pb-3.5">
+          <div className="flex gap-1.5 min-[761px]:contents">
+            <button className={tab(fmt === "json")} onClick={() => setFmt("json")}>
+              As JSON
+            </button>
+            <button className={tab(fmt === "md")} onClick={() => setFmt("md")}>
+              As Markdown
+            </button>
+          </div>
+          <button className="rounded-md border border-accent bg-accent px-3 py-2 text-[12.5px] font-semibold text-accentink touch-manipulation min-[761px]:flex-none" onClick={() => onCopy(text)}>
             Copy to clipboard
           </button>
         </div>

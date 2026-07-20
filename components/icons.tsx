@@ -7,6 +7,7 @@ export {
   Check,
   ChevronDown,
   ChevronsDown,
+  ChevronsUp,
   Copy,
   Download,
   ExternalLink,
