@@ -11,6 +11,7 @@ import {
   Check,
   ChevronDown,
   ChevronsDown,
+  ChevronsUp,
   Download,
   FileJson,
   FolderGit2,
@@ -247,11 +248,19 @@ export default function Explorer() {
     setOpenCards(anyClosed ? new Set(allKeys) : new Set());
   };
 
-  const chip = (on: boolean, accent?: string) =>
-    `inline-flex items-center gap-1.5 rounded-full border px-3 py-[5px] text-[12px] font-medium transition-colors select-none ${
+  const allExpanded =
+    view !== "flat" &&
+    !!grouped &&
+    grouped.keys.length > 0 &&
+    grouped.keys.every((k) => openCards.has(view + ":" + k));
+
+  const chip = (on: boolean) =>
+    `inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors select-none touch-manipulation ${
       on ? "bg-panel2 text-ink" : "bg-panel text-muted border-line2 hover:text-ink hover:border-line3"
     }`;
-  const Dot = ({ c }: { c: string }) => <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c }} />;
+  const Dot = ({ c }: { c: string }) => <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c }} />;
+  const toolBtn =
+    "inline-flex items-center justify-center gap-1 rounded-md border border-line2 bg-panel px-2.5 py-1.5 text-[12px] text-muted transition-colors hover:border-line3 hover:text-ink touch-manipulation max-[760px]:flex-1";
 
   const focusName = activeApp ? data.apps.get(activeApp)?.label + (data.apps.get(activeApp)?.isPkg ? `  (${activeApp})` : "") : activeBundle ? `${activeBundle} (patcher)` : "";
 
@@ -285,7 +294,7 @@ export default function Explorer() {
         <AlertCircle size={40} className="mb-4 text-faint" strokeWidth={1.5} />
         <h1 className="mb-2 font-disp text-lg font-semibold text-ink">Atlas offline</h1>
         <p className="mb-5 max-w-md text-[13px] text-muted">{error}</p>
-        <button onClick={() => { setLoading(true); setError(null); loadData(); }} className="inline-flex items-center gap-2 rounded-lg border border-accentdim px-4 py-2 text-[13px] text-accent hover:bg-accentink">
+        <button onClick={() => { setLoading(true); setError(null); loadData(); }} className="inline-flex items-center gap-2 rounded-lg border border-accentdim px-4 py-2 text-[13px] text-accent touch-manipulation hover:bg-accentink">
           <RefreshCw size={14} />
           Try again
         </button>
@@ -298,19 +307,19 @@ export default function Explorer() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-[rgba(11,14,21,.82)] backdrop-blur-xl backdrop-saturate-150">
-        <div className="mx-auto flex max-w-[1180px] items-center gap-[18px] px-5 py-[13px] max-[760px]:flex-wrap">
-          <div className="flex shrink-0 items-center gap-[11px] max-[760px]:order-1">
-            <Logo size={34} />
+      <header className="sticky top-0 z-50 border-b border-line bg-[rgba(11,14,21,.82)] backdrop-blur-xl backdrop-saturate-150 pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-[1180px] items-center gap-3 px-4 py-2.5 max-[760px]:flex-wrap max-[760px]:gap-2">
+          <div className="flex shrink-0 items-center gap-2 max-[760px]:order-1">
+            <Logo size={28} />
             <div className="flex flex-col leading-[1.05]">
-              <b className="font-disp text-[15.5px] font-bold tracking-tight">Patch Atlas</b>
-              <span className="text-[10.5px] font-medium uppercase tracking-wide text-faint">ReVanced · Morphe · Live</span>
+              <b className="font-disp text-[14px] font-bold tracking-tight">Patch Atlas</b>
+              <span className="text-[9.5px] font-medium uppercase tracking-wide text-faint">ReVanced · Morphe · Live</span>
             </div>
           </div>
 
           <div className="relative min-w-0 flex-1 max-[760px]:order-3 max-[760px]:basis-full">
-            <span className="pointer-events-none absolute left-[13px] top-1/2 -translate-y-1/2 text-faint">
-              <Search size={16} />
+            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-faint">
+              <Search size={14} />
             </span>
             <input
               ref={searchRef}
@@ -319,42 +328,42 @@ export default function Explorer() {
               placeholder="Search patches, apps, packages, patchers…"
               autoComplete="off"
               spellCheck={false}
-              className="w-full rounded-lg border border-line2 bg-bg2 px-[38px] py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-accent focus:bg-[#0c1119]"
+              className="w-full rounded-md border border-line2 bg-bg2 py-2 pl-8 pr-9 text-[13px] text-ink outline-none transition-colors placeholder:text-faint focus:border-accent focus:bg-[#0c1119]"
             />
             {q && (
-              <button onClick={() => setQ("")} aria-label="Clear search" className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-faint hover:bg-panel2 hover:text-ink">
+              <button onClick={() => setQ("")} aria-label="Clear search" className="absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-faint touch-manipulation hover:bg-panel2 hover:text-ink">
                 <X size={14} />
               </button>
             )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 max-[760px]:order-2 max-[760px]:ml-auto">
+          <div className="flex shrink-0 items-center gap-1.5 max-[760px]:order-2 max-[760px]:ml-auto">
             {[
               [m.entries.toLocaleString(), "Patches"],
               [m.apps.toLocaleString(), "Apps"],
               [m.bundles.toLocaleString(), "Patchers"],
             ].map(([v, l]) => (
-              <div key={l} className="min-w-[62px] rounded-lg border border-line bg-panel px-3 py-1.5 text-center">
-                <b className="block font-mono text-[15px] font-semibold tracking-tight text-ink">{v}</b>
-                <span className="text-[9.5px] font-medium uppercase tracking-wide text-faint">{l}</span>
+              <div key={l} className="min-w-[52px] rounded-md border border-line bg-panel px-2 py-1 text-center max-[760px]:hidden">
+                <b className="block font-mono text-[13px] font-semibold tracking-tight text-ink">{v}</b>
+                <span className="text-[8.5px] font-medium uppercase tracking-wide text-faint">{l}</span>
               </div>
             ))}
-            <div className="ml-1 flex items-center gap-1 border-l border-line2 pl-2">
+            <div className="ml-0.5 flex items-center gap-1 border-l border-line2 pl-1.5 max-[760px]:ml-0 max-[760px]:border-l-0 max-[760px]:pl-0">
               <GitHubIconBtn href={REPO_HOME} title="Patch bundles on GitHub">
-                <FolderGit2 size={16} />
+                <FolderGit2 size={14} />
               </GitHubIconBtn>
               <GitHubIconBtn href={APP_REPO_HOME} title="This app on GitHub">
-                <Github size={16} />
+                <Github size={14} />
               </GitHubIconBtn>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1180px] px-5 max-[760px]:px-[13px]">
-        <div className="pb-2.5 pt-3.5">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-lg border border-line2 bg-bg2 p-[3px] max-[760px]:flex-1">
+      <main className="mx-auto max-w-[1180px] px-4 max-[760px]:px-3">
+        <div className="pb-2 pt-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-md border border-line2 bg-bg2 p-0.5 max-[760px]:w-full">
               {(["apps", "patchers", "flat"] as View[]).map((v) => (
                 <button
                   key={v}
@@ -363,16 +372,16 @@ export default function Explorer() {
                     setOpenCards(new Set());
                     setPage(PAGE);
                   }}
-                  className={`whitespace-nowrap rounded-md px-[15px] py-[7px] text-[12.5px] font-medium transition-colors max-[760px]:flex-1 ${view === v ? "bg-panelhi text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+                  className={`whitespace-nowrap rounded px-3 py-1.5 text-[12px] font-medium transition-colors touch-manipulation max-[760px]:flex-1 max-[760px]:px-2 ${view === v ? "bg-panelhi text-ink shadow-sm" : "text-muted hover:text-ink"}`}
                 >
                   {v === "apps" ? "By app" : v === "patchers" ? "By patcher" : "All patches"}
                 </button>
               ))}
             </div>
             <div className="flex-1 max-[760px]:hidden" />
-            <div className="flex items-center gap-1.5 text-[12px] text-faint max-[760px]:basis-full max-[760px]:justify-between">
-              <span>Sort</span>
-              <select value={effSort} onChange={(e) => setSort(e.target.value)} className="rounded-md border border-line2 bg-bg2 px-2.5 py-[7px] text-[12.5px] text-ink">
+            <div className="flex items-center gap-1.5 text-[11.5px] text-faint max-[760px]:w-full">
+              <span className="shrink-0">Sort</span>
+              <select value={effSort} onChange={(e) => setSort(e.target.value)} className="flex-1 rounded-md border border-line2 bg-bg2 px-2 py-1.5 text-[12px] text-ink">
                 {SORTS[view].map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -382,54 +391,56 @@ export default function Explorer() {
             </div>
           </div>
 
-          <div className="mt-[11px] flex flex-wrap items-center gap-1.5">
-            <span className="mr-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-faintest">Type</span>
-            {(["ReVanced", "Morphe", "Legacy", "Other"] as const).map((t) => {
-              const c = { ReVanced: "#10dd83", Morphe: "#b388ff", Legacy: "#ffb259", Other: "#7c89a8" }[t];
-              const on = types.has(t);
-              return (
-                <button key={t} onClick={() => setTypes((s) => toggle(s, t))} className={chip(on)} style={on ? { boxShadow: `0 0 0 1px ${c} inset`, borderColor: c } : undefined}>
-                  <Dot c={c} />
-                  {t}
-                </button>
-              );
-            })}
-            <span className="mx-1 h-5 w-px bg-line2" />
-            <span className="mr-0.5 inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-wider text-faintest">
-              <GitBranch size={11} className="opacity-70" />
-              Channel
-            </span>
-            {(["stable", "dev"] as Channel[]).map((ch) => {
-              const on = chs.has(ch);
-              return (
-                <button key={ch} onClick={() => setChs((s) => toggle(s, ch))} className={chip(on)} style={on ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
-                  <GitBranch size={11} className={on ? "opacity-90" : "opacity-50"} />
-                  <Dot c={ch === "stable" ? "#10dd83" : "#ffb259"} />
-                  {ch[0].toUpperCase() + ch.slice(1)}
-                </button>
-              );
-            })}
-            <span className="mx-1 h-5 w-px bg-line2" />
-            <button onClick={() => { setUniversal((v) => !v); setPage(PAGE); }} className={chip(universal)} style={universal ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
-              <Dot c="#b388ff" />
-              Universal only
-            </button>
-            <button onClick={() => { setOptionsOnly((v) => !v); setPage(PAGE); }} className={chip(optionsOnly)} style={optionsOnly ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
-              Has options
-            </button>
+          <div className="mt-2 flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-0.5 text-[10px] font-semibold uppercase tracking-wider text-faintest">Type</span>
+              {(["ReVanced", "Morphe", "Legacy", "Other"] as const).map((t) => {
+                const c = { ReVanced: "#10dd83", Morphe: "#b388ff", Legacy: "#ffb259", Other: "#7c89a8" }[t];
+                const on = types.has(t);
+                return (
+                  <button key={t} onClick={() => setTypes((s) => toggle(s, t))} className={chip(on)} style={on ? { boxShadow: `0 0 0 1px ${c} inset`, borderColor: c } : undefined}>
+                    <Dot c={c} />
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-0.5 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-faintest">
+                <GitBranch size={10} className="opacity-70" />
+                Channel
+              </span>
+              {(["stable", "dev"] as Channel[]).map((ch) => {
+                const on = chs.has(ch);
+                return (
+                  <button key={ch} onClick={() => setChs((s) => toggle(s, ch))} className={chip(on)} style={on ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
+                    <GitBranch size={10} className={on ? "opacity-90" : "opacity-50"} />
+                    <Dot c={ch === "stable" ? "#10dd83" : "#ffb259"} />
+                    {ch[0].toUpperCase() + ch.slice(1)}
+                  </button>
+                );
+              })}
+              <button onClick={() => { setUniversal((v) => !v); setPage(PAGE); }} className={chip(universal)} style={universal ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
+                <Dot c="#b388ff" />
+                Universal only
+              </button>
+              <button onClick={() => { setOptionsOnly((v) => !v); setPage(PAGE); }} className={chip(optionsOnly)} style={optionsOnly ? { boxShadow: "0 0 0 1px #54d3ff inset", borderColor: "#54d3ff" } : undefined}>
+                Has options
+              </button>
+            </div>
           </div>
 
           {(activeApp || activeBundle) && (
-            <div className="mt-3 flex items-center gap-2.5 rounded-lg border border-accentdim bg-gradient-to-r from-accentink to-transparent px-[13px] py-2.5 text-[13px] text-muted">
-              <span>Focused on</span>
-              <span className="font-mono font-medium text-accent">{focusName}</span>
+            <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-accentdim bg-gradient-to-r from-accentink to-transparent px-2.5 py-1.5 text-[12px] text-muted">
+              <span className="shrink-0">Focused on</span>
+              <span className="min-w-0 break-all font-mono font-medium text-accent">{focusName}</span>
               <button
                 onClick={() => {
                   setActiveApp(null);
                   setActiveBundle(null);
                   setOpenCards(new Set());
                 }}
-                className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-line2 px-2 py-1 text-[12px] hover:border-line3 hover:text-ink"
+                className="ml-auto inline-flex items-center gap-1 rounded-md border border-line2 px-2 py-1 text-[11.5px] touch-manipulation hover:border-line3 hover:text-ink"
               >
                 <X size={12} />
                 Clear
@@ -438,8 +449,8 @@ export default function Explorer() {
           )}
         </div>
 
-        <div className="my-2.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[12.5px] text-faint">
+        <div className="my-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[12px] text-faint">
             {view === "flat" ? (
               <>
                 <b className="font-mono font-semibold text-ink">{filtered.length}</b> patches{flat && flat.length > page ? ` · showing ${Math.min(page, flat.length)}` : ""}
@@ -450,22 +461,23 @@ export default function Explorer() {
               </>
             ) : null}
           </div>
-          <div className="flex gap-1.5">
-            <button onClick={expandAll} className="inline-flex items-center gap-1.5 rounded-md border border-line2 bg-panel px-[11px] py-1.5 text-[12px] text-muted hover:border-line3 hover:text-ink">
-              <ChevronsDown size={13} /> Expand
+          <div className="flex gap-1.5 max-[760px]:w-full">
+            <button onClick={expandAll} className={toolBtn} aria-label={allExpanded ? "Collapse all" : "Expand all"}>
+              {allExpanded ? <ChevronsUp size={13} /> : <ChevronsDown size={13} />}
+              {allExpanded ? "Collapse" : "Expand"}
             </button>
-            <button onClick={() => setExportOpen(true)} className="inline-flex items-center gap-1.5 rounded-md border border-line2 bg-panel px-[11px] py-1.5 text-[12px] text-muted hover:border-line3 hover:text-ink">
+            <button onClick={() => setExportOpen(true)} className={toolBtn}>
               <Download size={13} /> Export
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 pb-10">
+        <div className="flex flex-col gap-1.5 pb-8">
           {filtered.length === 0 ? (
-            <div className="px-5 py-[70px] text-center text-faint">
-              <h3 className="mb-1.5 font-disp text-[17px] font-semibold text-muted">No matching patches</h3>
+            <div className="px-5 py-14 text-center text-faint">
+              <h3 className="mb-1.5 font-disp text-[16px] font-semibold text-muted">No matching patches</h3>
               <p className="mx-auto max-w-[380px] text-[13px]">Nothing fits the current search and filters. Loosen a filter or clear the search to see more.</p>
-              <button onClick={resetAll} className="mt-4 rounded-lg border border-accentdim px-4 py-2 text-[13px] text-accent hover:bg-accentink">
+              <button onClick={resetAll} className="mt-3 rounded-lg border border-accentdim px-4 py-2 text-[13px] text-accent touch-manipulation hover:bg-accentink">
                 Reset everything
               </button>
             </div>
@@ -477,7 +489,7 @@ export default function Explorer() {
                 ))}
               </div>
               {flat.length > page && (
-                <button onClick={() => setPage((p) => p + PAGE)} className="mx-auto mt-2.5 block rounded-lg border border-accentdim px-[18px] py-2 text-[12.5px] text-accent hover:bg-accentink">
+                <button onClick={() => setPage((p) => p + PAGE)} className="mx-auto mt-2 block rounded-lg border border-accentdim px-4 py-2 text-[12.5px] text-accent touch-manipulation hover:bg-accentink">
                   Show {Math.min(PAGE, flat.length - page)} more
                 </button>
               )}
@@ -493,13 +505,13 @@ export default function Explorer() {
           ) : null}
         </div>
 
-        <div className="mb-3.5 mt-7 overflow-hidden rounded-xl2 border border-line bg-gradient-to-b from-panel to-bg2">
-          <div className="flex cursor-pointer items-center gap-2.5 px-[18px] py-[15px]" onClick={() => setInfoOpen((v) => !v)}>
+        <div className="mb-3 mt-5 overflow-hidden rounded-xl2 border border-line bg-gradient-to-b from-panel to-bg2">
+          <div className="flex cursor-pointer items-center gap-2 px-3.5 py-2.5" onClick={() => setInfoOpen((v) => !v)}>
             <span className="text-accent">
-              <Info size={16} />
+              <Info size={15} />
             </span>
-            <b className="flex-1 font-disp text-sm font-semibold">About Patch Atlas</b>
-            <ChevronDown className={`h-[18px] w-[18px] ${infoOpen ? "rotate-180" : ""}`} />
+            <b className="flex-1 font-disp text-[13px] font-semibold">About Patch Atlas</b>
+            <ChevronDown className={`h-4 w-4 ${infoOpen ? "rotate-180" : ""}`} />
           </div>
           {infoOpen && (
             <div className="border-t border-line px-[18px] pb-5">
@@ -556,9 +568,9 @@ export default function Explorer() {
                 <GitHubLink href={REPO_HOME} className="text-faint" icon={FolderGit2}>
                   Bundle repo
                 </GitHubLink>
-                <button onClick={refresh} disabled={refreshing} className={`inline-flex items-center gap-1.5 rounded-lg border border-accentdim px-3 py-[7px] text-[12.5px] text-accent hover:bg-accentink ${refreshing ? "pointer-events-none opacity-60" : ""}`}>
+                <button onClick={refresh} disabled={refreshing} className={`inline-flex items-center gap-1.5 rounded-md border border-accentdim px-2.5 py-1.5 text-[12px] text-accent touch-manipulation hover:bg-accentink ${refreshing ? "pointer-events-none opacity-60" : ""}`}>
                   <span className={refreshing ? "animate-spin360" : ""}>
-                    <RefreshCw size={14} />
+                    <RefreshCw size={13} />
                   </span>
                   {refreshing ? `Refreshing ${Math.round(progress * 100)}%` : "Refresh data"}
                 </button>
@@ -584,7 +596,7 @@ export default function Explorer() {
       {menu && <SourceMenu anchor={menu} onClose={() => setMenu(null)} onCopy={(url, label) => copy(url, label)} />}
       {exportOpen && ds && <ExportModal entries={filtered} apps={ds.apps} query={qd} onClose={() => setExportOpen(false)} onCopy={(t) => copy(t, "Export")} />}
 
-      {toast && <div className="fixed bottom-[22px] left-1/2 z-[120] -translate-x-1/2 animate-toastin rounded-[10px] border border-line3 bg-panelhi px-[18px] py-2.5 text-[13px] text-ink shadow-[0_12px_30px_-10px_#000]">{toast}</div>}
+      {toast && <div className="fixed bottom-[max(22px,env(safe-area-inset-bottom))] left-1/2 z-[120] -translate-x-1/2 animate-toastin rounded-[10px] border border-line3 bg-panelhi px-[18px] py-2.5 text-[13px] text-ink shadow-[0_12px_30px_-10px_#000] max-[760px]:mx-4 max-[760px]:max-w-[calc(100%-2rem)] max-[760px]:text-center">{toast}</div>}
     </>
   );
 }
